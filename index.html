@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <title>AnimeOne</title>
+    <style>
+        /* Hilangkan scrollbar tapi tetap bisa scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-800 text-white px-4 py-3 shadow-lg fixed top-0 left-0 right-0 z-10">
+        <div class="max-w-7xl mx-auto">
+            <!-- Desktop Layout -->
+            <div class="hidden md:flex items-center">
+                <!-- Logo -->
+                <div class="text-xl font-bold tracking-wide flex-shrink-0">AnimeOne</div>
+
+                <!-- Search Bar - Centered -->
+                <div class="flex-1 flex justify-center px-8">
+                    <div class="relative w-full max-w-md">
+                        <input id="searchInput" type="text" placeholder="Cari anime..."
+                            class="w-full rounded-full pl-4 pr-12 py-3 text-gray-200 bg-gray-700 placeholder-gray-400
+                                      focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-gray-600 transition-all duration-300" />
+
+                        <button id="searchBtn"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition duration-300 flex items-center justify-center w-6 h-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Items -->
+                <div class="hidden lg:flex space-x-6 flex-shrink-0">
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Beranda</a>
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Genre</a>
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Populer</a>
+                </div>
+            </div>
+
+            <!-- Mobile Layout -->
+            <div class="md:hidden">
+                <!-- Header with Logo and Menu Button -->
+                <div class="flex justify-between items-center mb-3">
+                    <div class="text-xl font-bold tracking-wide">AnimeOne</div>
+                    <button id="mobileMenuBtn" class="p-2 hover:bg-gray-700 rounded-lg transition duration-300">
+                        <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <svg id="closeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="2" stroke="currentColor" class="w-6 h-6 hidden">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative mb-3">
+                    <input id="searchInputMobile" type="text" placeholder="Cari anime..."
+                        class="w-full rounded-full pl-4 pr-12 py-3 text-gray-200 bg-gray-700 placeholder-gray-400
+                                  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-gray-600 transition-all duration-300" />
+
+                    <button id="searchBtnMobile"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition duration-300 flex items-center justify-center w-6 h-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu -->
+                <div id="mobileMenu" class="hidden border-t border-gray-700 pt-3">
+                    <div class="flex flex-col space-y-3">
+                        <a href="#" class="text-gray-300 hover:text-indigo-400 transition duration-300 py-2">Beranda</a>
+                        <a href="#" class="text-gray-300 hover:text-indigo-400 transition duration-300 py-2">Genre</a>
+                        <a href="#" class="text-gray-300 hover:text-indigo-400 transition duration-300 py-2">Populer</a>
+                        <a href="about.html"
+                            class="text-gray-300 hover:text-indigo-400 transition duration-300 py-2">Developer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="p-4 pt-20 md:pt-24 space-y-8 md:space-y-12 max-w-7xl mx-auto">
+
+        <!-- Tombol Genre -->
+        <section class="mt-6 relative">
+            <h2 class="text-xl md:text-2xl font-bold mb-3 text-center">Pilih Genre</h2>
+
+            <div class="relative flex items-center">
+                <!-- Tombol kiri (muncul hanya di desktop) -->
+                <button id="scrollLeft"
+                    class="hidden md:flex absolute left-0 z-10 bg-gray-800/70 hover:bg-gray-700 text-white p-2 rounded-full shadow-lg transition duration-300">
+                    ◀
+                </button>
+
+                <!-- Container genre scroll -->
+                <div id="genreButtons"
+                    class="flex overflow-x-auto md:overflow-x-auto scroll-smooth no-scrollbar px-2 md:px-4 py-2 gap-2">
+                </div>
+
+                <!-- Tombol kanan (muncul hanya di desktop) -->
+                <button id="scrollRight"
+                    class="hidden md:flex absolute right-0 z-10 bg-gray-800/70 hover:bg-gray-700 text-white p-2 rounded-full shadow-lg transition duration-300">
+                    ▶
+                </button>
+            </div>
+        </section>
+
+        <!-- Hasil Pencarian -->
+        <section>
+            <h2 class="text-xl md:text-2xl font-bold mb-4 text-center">Daftar Anime</h2>
+            <div id="animeGrid" class="grid gap-3 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            </div>
+        </section>
+
+        <!-- Anime Populer -->
+        <section>
+            <h2 class="text-xl md:text-2xl font-bold mb-4 text-center">Anime Populer</h2>
+            <div id="popularGrid" class="grid gap-3 md:gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-10 py-6">
+        <div class="container mx-auto px-4 md:px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+                <!-- Kiri -->
+                <div class="text-center md:text-left">
+                    <h3 class="text-xl font-semibold">AnimeOne</h3>
+                    <p class="text-gray-400 text-sm">
+                        Streaming Anime Gratis & Update Terbaru
+                    </p>
+                </div>
+
+                <!-- Tengah (Menu) -->
+                <div class="flex flex-col md:flex-row gap-4 text-center">
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Beranda</a>
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Genre</a>
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Populer</a>
+                    <a href="about.html" class="hover:text-indigo-400 transition duration-300">Developer</a>
+                </div>
+
+                <!-- Kanan (Sosial Media) -->
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">GitHub</a>
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">LinkedIn</a>
+                    <a href="#" class="hover:text-indigo-400 transition duration-300">Instagram</a>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-6 pt-4 text-center text-sm text-gray-500">
+                © 2025 AnimeOne. Dibuat oleh <span class="font-semibold text-white">IKYOne</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        const animeGrid = document.getElementById('animeGrid');
+        const popularGrid = document.getElementById('popularGrid');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtnMobile = document.getElementById('searchBtnMobile');
+        const searchInputMobile = document.getElementById('searchInputMobile');
+        const genreButtons = document.getElementById('genreButtons');
+        const scrollLeft = document.getElementById("scrollLeft");
+        const scrollRight = document.getElementById("scrollRight");
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        let activeButton = null;
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Scroll buttons for genre
+        scrollLeft.addEventListener("click", () => {
+            genreButtons.scrollBy({
+                left: -200,
+                behavior: "smooth"
+            });
+        });
+        scrollRight.addEventListener("click", () => {
+            genreButtons.scrollBy({
+                left: 200,
+                behavior: "smooth"
+            });
+        });
+
+        async function fetchAnime(query = "one piece") {
+            try {
+                animeGrid.innerHTML = "<p class='col-span-full text-center text-gray-400'>Loading...</p>";
+                const res = await fetch(`https://api.jikan.moe/v4/anime?q=${query}&limit=20`);
+                if (!res.ok) throw new Error("Gagal fetch data");
+                const data = await res.json();
+                animeGrid.innerHTML = "";
+                if (!data.data.length) {
+                    animeGrid.innerHTML =
+                        "<p class='col-span-full text-center text-gray-400'>Anime tidak ditemukan</p>";
+                    return;
+                }
+                data.data.forEach(anime => {
+                    const card = `
+                    <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden transform transition duration-300 ease-in-out hover:scale-105 hover:shadow-indigo-500/50 cursor-pointer">
+                        <img src="${anime.images.jpg.image_url}" alt="${anime.title}" class="w-full h-32 md:h-48 object-cover">
+                        <div class="p-2 md:p-3">
+                            <h3 class="text-sm md:text-lg font-semibold truncate text-white">${anime.title}</h3>
+                            <p class="text-xs md:text-sm text-gray-400">⭐ Score: ${anime.score ?? "N/A"}</p>
+                        </div>
+                    </div>`;
+                    animeGrid.innerHTML += card;
+                });
+            } catch (err) {
+                animeGrid.innerHTML =
+                    `<p class="col-span-full text-center text-red-400">Terjadi error: ${err.message}</p>`;
+            }
+        }
+
+        async function fetchAnimeByGenre(genreId, genreName, button) {
+            try {
+                animeGrid.innerHTML =
+                    `<p class='col-span-full text-center text-gray-400'>Loading ${genreName}...</p>`;
+                const res = await fetch(`https://api.jikan.moe/v4/anime?genres=${genreId}&limit=20`);
+                if (!res.ok) throw new Error("Gagal fetch data genre");
+                const data = await res.json();
+                animeGrid.innerHTML = "";
+                if (!data.data.length) {
+                    animeGrid.innerHTML =
+                        `<p class='col-span-full text-center text-gray-400'>Tidak ada anime genre ${genreName}</p>`;
+                    return;
+                }
+                if (activeButton) {
+                    activeButton.classList.remove("bg-indigo-600", "text-white");
+                    activeButton.classList.add("bg-gray-700", "text-gray-200");
+                }
+                button.classList.remove("bg-gray-700", "text-gray-200");
+                button.classList.add("bg-indigo-600", "text-white");
+                activeButton = button;
+                data.data.forEach(anime => {
+                    const card = `
+                    <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden transform transition duration-300 ease-in-out hover:scale-105 hover:shadow-indigo-500/50 cursor-pointer">
+                        <img src="${anime.images.jpg.image_url}" alt="${anime.title}" class="w-full h-32 md:h-48 object-cover">
+                        <div class="p-2 md:p-3">
+                            <h3 class="text-sm md:text-lg font-semibold truncate text-white">${anime.title}</h3>
+                            <p class="text-xs md:text-sm text-gray-400">⭐ Score: ${anime.score ?? "N/A"}</p>
+                        </div>
+                    </div>`;
+                    animeGrid.innerHTML += card;
+                });
+            } catch (err) {
+                animeGrid.innerHTML =
+                    `<p class="col-span-full text-center text-red-400">Terjadi error: ${err.message}</p>`;
+            }
+        }
+
+        async function fetchGenres() {
+            try {
+                const res = await fetch(`https://api.jikan.moe/v4/genres/anime`);
+                const data = await res.json();
+                const allBtn = document.createElement("button");
+                allBtn.textContent = "Semua";
+                allBtn.className =
+                    "min-w-[80px] md:min-w-[110px] px-2 md:px-3 py-2 text-xs md:text-sm rounded-full bg-indigo-600 text-white transition whitespace-nowrap";
+                activeButton = allBtn;
+                allBtn.addEventListener("click", () => {
+                    fetchAnime();
+                    setActiveButton(allBtn);
+                });
+                genreButtons.appendChild(allBtn);
+                data.data.forEach(genre => {
+                    const btn = document.createElement("button");
+                    btn.textContent = genre.name;
+                    btn.className =
+                        "min-w-[80px] md:min-w-[110px] px-2 md:px-3 py-2 text-xs md:text-sm rounded-full bg-gray-700 text-gray-200 hover:bg-indigo-600 hover:text-white transition whitespace-nowrap";
+                    btn.addEventListener("click", () => fetchAnimeByGenre(genre.mal_id, genre.name, btn));
+                    genreButtons.appendChild(btn);
+                });
+            } catch (err) {
+                genreButtons.innerHTML = `<p class="text-center text-red-400">Gagal memuat genre</p>`;
+            }
+        }
+
+        function setActiveButton(button) {
+            if (activeButton) {
+                activeButton.classList.remove("bg-indigo-600", "text-white");
+                activeButton.classList.add("bg-gray-700", "text-gray-200");
+            }
+            button.classList.remove("bg-gray-700", "text-gray-200");
+            button.classList.add("bg-indigo-600", "text-white");
+            activeButton = button;
+        }
+
+        async function fetchPopularAnime() {
+            try {
+                popularGrid.innerHTML = "<p class='col-span-full text-center text-gray-400'>Loading...</p>";
+                const res = await fetch(`https://api.jikan.moe/v4/top/anime?limit=20`);
+                if (!res.ok) throw new Error("Gagal fetch data populer");
+                const data = await res.json();
+                popularGrid.innerHTML = "";
+                data.data.forEach(anime => {
+                    const card = `
+                    <div class="bg-gray-800 rounded-xl shadow-lg overflow-hidden transform transition duration-300 ease-in-out hover:scale-105 hover:shadow-indigo-500/50 cursor-pointer">
+                        <img src="${anime.images.jpg.image_url}" alt="${anime.title}" class="w-full h-32 md:h-48 object-cover">
+                        <div class="p-2 md:p-3">
+                            <h3 class="text-sm md:text-lg font-semibold truncate text-white">${anime.title}</h3>
+                            <p class="text-xs md:text-sm text-gray-400">⭐ Score: ${anime.score ?? "N/A"}</p>
+                        </div>
+                    </div>`;
+                    popularGrid.innerHTML += card;
+                });
+            } catch (err) {
+                popularGrid.innerHTML =
+                    `<p class="col-span-full text-center text-red-400">Terjadi error: ${err.message}</p>`;
+            }
+        }
+
+        // Search functionality for desktop
+        function performSearch(input) {
+            const query = input.value.trim() || "naruto";
+            fetchAnime(query);
+            input.value = "";
+        }
+
+        // Desktop search events
+        if (searchBtn && searchInput) {
+            searchBtn.addEventListener('click', () => performSearch(searchInput));
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === "Enter") {
+                    performSearch(searchInput);
+                }
+            });
+        }
+
+        // Mobile search events
+        if (searchBtnMobile && searchInputMobile) {
+            searchBtnMobile.addEventListener('click', () => performSearch(searchInputMobile));
+            searchInputMobile.addEventListener('keypress', (e) => {
+                if (e.key === "Enter") {
+                    performSearch(searchInputMobile);
+                }
+            });
+        }
+
+        // Initialize
+        fetchAnime();
+        fetchPopularAnime();
+        fetchGenres();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+
+</html>

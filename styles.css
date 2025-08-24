@@ -1,0 +1,43 @@
+
+
+    /* Hilangkan scrollbar tapi tetap bisa scroll */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    /* Responsive grid untuk mobile/tablet/desktop */
+    @media (max-width: 640px) {
+        #animeGrid, #popularGrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 641px) and (max-width: 1024px) {
+        #animeGrid, #popularGrid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1025px) {
+        #animeGrid, #popularGrid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+    }
+
+    /* Tombol genre agar wrap di mobile */
+    #genreButtons {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+        #genreButtons {
+            flex-wrap: nowrap;
+        }
+    }
+
